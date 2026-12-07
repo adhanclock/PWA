@@ -143,8 +143,8 @@ body::after {
 
 /* minimal face: only time, elapsed and remaining, so they can be larger */
 #simpleClock.minimal .sc-time {
-  font-size: min(20vw, 30vh);
-  font-size: min(20vw, 30svh);
+  font-size: min(22vw, 33vh);
+  font-size: min(22vw, 33svh);
 }
 
 #simpleClock.minimal .sc-next-label {
@@ -159,8 +159,8 @@ body::after {
 }
 
 #simpleClock.minimal .sc-next {
-  font-size: min(14vw, 22vh);
-  font-size: min(14vw, 22svh);
+  font-size: min(17vw, 28vh);
+  font-size: min(17vw, 28svh);
 }
 
 /* narrow screens: spread content over the screen height,
@@ -197,9 +197,18 @@ body::after {
     min-width: 0;
   }
 
+  /* minimal: the card hugs its content (centred on screen) instead of
+     stretching to full height, so the blocks don't float apart */
   #simpleClock.minimal {
     justify-content: center;
-    gap: 8svh;
+    min-height: 0;
+    gap: 3.5svh;
+    padding: 4svh 4vw;
+  }
+
+  #simpleClock.minimal .sc-next-label {
+    margin-top: 0;
+    margin-bottom: 0.5svh;
   }
 
   #simpleClock.minimal .sc-time {
@@ -208,11 +217,11 @@ body::after {
 
   #simpleClock.minimal .sc-pair {
     flex-direction: column;
-    gap: 5svh;
+    gap: 3.5svh;
   }
 
   #simpleClock.minimal .sc-next {
-    font-size: min(28vw, 17svh);
+    font-size: min(32vw, 20svh);
   }
 }
 

@@ -84,6 +84,8 @@ export const SmartAzanClock = {
         this.output.nextVakit = this.nextVakit;
         this.output.currentArcVakit = this.currentArcVakit;
         this.output.elapsed = diffBetweenTimes(this.currentVakit.time, this.currentTimeString);
+        /* the Minimal clock face shows elapsed time only during the first 30 minutes of a prayer time */
+        this.output.showElapsed = diffMinutesBetweenTimes(this.currentVakit.time, this.currentTimeString) < 30;
         let nextText = this.currentVakit.nextVakitIn();
 
         this.output.todaysDate =

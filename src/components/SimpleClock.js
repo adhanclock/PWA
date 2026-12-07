@@ -4,7 +4,7 @@ import { AppContext } from '../AppContext';
 export default function SimpleClock({ minimal = false }) {
 
     const { todaysDate, hijriDate, vakits, currentVakit, nextVakit,
-        displayTime, elapsed, nextText, dim, clockOpacity } = useContext(AppContext)
+        displayTime, elapsed, showElapsed, nextText, dim, clockOpacity } = useContext(AppContext)
 
     return (
         <div id="simpleClock" className={(dim === 1 ? 'dim' : '') + (minimal ? ' minimal' : '')} style={{ opacity: clockOpacity }}>
@@ -16,10 +16,11 @@ export default function SimpleClock({ minimal = false }) {
 
             {minimal
                 ? <div className="sc-pair">
-                    <div className="sc-pair-item">
-                        <div className="sc-next-label">Elapsed</div>
-                        <div className="sc-next">{elapsed}</div>
-                    </div>
+                    {showElapsed &&
+                        <div className="sc-pair-item">
+                            <div className="sc-next-label">Elapsed</div>
+                            <div className="sc-next">{elapsed}</div>
+                        </div>}
                     <div className="sc-pair-item">
                         <div className="sc-next-label">{nextVakit.name} in</div>
                         <div className="sc-next">{nextText}</div>
