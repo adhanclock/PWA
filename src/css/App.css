@@ -141,6 +141,28 @@ body::after {
   font-size: clamp(17px, 4.4vmin, 44px);
 }
 
+/* minimal face: only time, elapsed and remaining, so they can be larger */
+#simpleClock.minimal .sc-time {
+  font-size: min(20vw, 30vh);
+  font-size: min(20vw, 30svh);
+}
+
+#simpleClock.minimal .sc-next-label {
+  font-size: clamp(14px, 3.2vmin, 32px);
+  margin-top: 1vmin;
+}
+
+#simpleClock.minimal .sc-pair {
+  display: flex;
+  justify-content: center;
+  gap: 6vmin;
+}
+
+#simpleClock.minimal .sc-next {
+  font-size: min(14vw, 22vh);
+  font-size: min(14vw, 22svh);
+}
+
 /* narrow screens: spread content over the screen height,
    exactly 3 prayer times per row */
 @media (max-width: 640px) {
@@ -173,6 +195,24 @@ body::after {
 
   #simpleClock .sc-vakit-item {
     min-width: 0;
+  }
+
+  #simpleClock.minimal {
+    justify-content: center;
+    gap: 8svh;
+  }
+
+  #simpleClock.minimal .sc-time {
+    font-size: min(36vw, 22svh);
+  }
+
+  #simpleClock.minimal .sc-pair {
+    flex-direction: column;
+    gap: 5svh;
+  }
+
+  #simpleClock.minimal .sc-next {
+    font-size: min(28vw, 17svh);
   }
 }
 

@@ -12,7 +12,8 @@ export default function Clock() {
     const driftRef = useRef(null)
     const faceRef = useRef(null)
 
-    const simplified = deviceSettings.clockFace === 'S';
+    const minimal = deviceSettings.clockFace === 'M';
+    const simplified = deviceSettings.clockFace === 'S' || minimal;
     const size = 1000; /* size = width = height */
     const black = '#0D0E0F';
     const gray = '#4B4E54';
@@ -363,7 +364,7 @@ export default function Clock() {
             <div ref={driftRef}>
                 <div ref={faceRef} onClick={() => setShowMenu(!showMenu)}>
                     {simplified
-                        ? <SimpleClock />
+                        ? <SimpleClock minimal={minimal} />
                         : <canvas id="clockCanvas" className="img-fluid"
                             style={{ opacity: clockOpacity }}
                             width={size} height={size} ref={canvasRef} ></canvas>}
